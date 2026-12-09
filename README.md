@@ -2,7 +2,7 @@
 
 An Apple TV-inspired theme for the AIOStreams web app. It uses black pages, with white as the only accent colour. The tabs are words in a glass capsule, the artwork runs edge to edge, and cards lift toward you when you point at them.
 
-It covers the home page, title pages and the calendar. The rest of the app keeps its own look, with the white accent.
+It covers the home page, title pages, the player, search and the calendar. The rest of the app keeps its own look, with the white accent.
 
 ## Install
 
@@ -34,8 +34,11 @@ jsDelivr can take up to about 12 hours to serve a new version at `@main`. To get
 - **Home:** the hero runs edge to edge and fills most of the screen. The logo, details and buttons sit bottom-left, and the first row comes up to meet the hero.
 - **Buttons:** Play is a white pill, and the other buttons are glass. Anything you point at or select turns white and grows a little.
 - **Cards:** rounded with no outline. A card grows about 6%, lifts with a shadow and catches a light sheen when you point at it or select it with a remote, as Apple's guidelines describe. Progress is a thin white line inside the picture.
-- **Title page:** the artwork fills the first screen and the title sits at the bottom left. There's no poster, and genres are plain words between dots. Seasons are text tabs, with the chosen one in white.
-- **Calendar:** on desktop the month fills the screen.
+- **Title page:** the artwork fills the first screen and the title sits at the bottom left. There's no poster, and genres are plain words between dots. Only the first four genres show. Seasons are text tabs, with the chosen one in white.
+- **Top bar:** no server logo; a slim capsule of page names, with settings and your profile as two glass circles.
+- **Player:** on desktop, one floating glass bar holds play and skip, the times, a white scrubber that swells under the pointer, and the other buttons. On phones it's a glass panel in two rows, with glass circles in the middle. The title is bold at the top-left.
+- **Search:** a big rounded field centred at the top. People show as round headshots.
+- **Calendar:** on desktop the month fills the screen. Days have rounded corners, lift when you point at them, and today has a white outline.
 - **Also included:** "Favourites" is renamed Library, with folder icons; Discover, Watch together, Downloads and Playlists are hidden; some menu and player buttons are trimmed.
 
 ## Tunables

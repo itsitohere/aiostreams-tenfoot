@@ -21,6 +21,10 @@
  *   9. TV
  *  10. Calendar
  *  11. Bright artwork and phones
+ *  12. Poster progress, genres, top bar
+ *  13. Player
+ *  14. Search
+ *  15. Calendar
  */
 
 /* ---------------------------------------------------------------------------
@@ -324,7 +328,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 }
 [data-ui='top-tabs-pages'] [data-ui='nav-item'][data-name='favourites'] > span:not(:has(svg))::after {
   position: static !important;
-  font-size: 1.0625rem !important;
+  font-size: 0.9375rem !important;
 }
 [data-ui='top-tabs-end'] [data-ui='nav-item'] {
   height: 2.75rem !important;
@@ -1062,4 +1066,356 @@ html[data-tv] :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end'], [data-ui
   [data-ui='item-tagline'] {
     font-size: 0.9375rem !important;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * 12. Poster progress, genres, top bar
+ * ------------------------------------------------------------------------- */
+
+/* How far into a series, on posters: quieter than the continue-watching line. */
+[data-ui='poster-card-image'] [data-ui='progress-bar'] {
+  inset-inline: 0.625rem !important;
+  bottom: 0.5rem !important;
+  height: 3px !important;
+  background: rgb(255 255 255 / 0.16) !important;
+}
+[data-ui='poster-card-image'] [data-ui='progress-bar-fill'] {
+  background: rgb(255 255 255 / 0.55) !important;
+}
+
+/* Genres: smaller, and only the first four. */
+[data-ui='item-genre'] {
+  font-size: 0.8125rem !important;
+  color: rgb(255 255 255 / 0.6) !important;
+}
+[data-ui='item-genre']:nth-child(n + 5) {
+  display: none !important;
+}
+[data-ui='item-genres'] {
+  row-gap: 0.125rem !important;
+}
+
+/* No server logo in the navigation; the page names and your profile are enough. */
+:is([data-ui='top-tabs'], [data-ui='sidebar'], [data-ui='tv-rail'], [data-ui='tv-tabs'], [data-ui='touch-rail']) [data-ui='brand-logo'] {
+  display: none !important;
+}
+
+/* A slimmer capsule. */
+[data-ui='top-tabs'] [data-ui='top-tabs-pages'] {
+  padding: 4px !important;
+  background: rgb(30 30 34 / 0.5) !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 10px 30px rgb(0 0 0 / 0.25) !important;
+}
+[data-ui='top-tabs-pages'] [data-ui='nav-item'] {
+  height: 2.375rem !important;
+  padding-inline: 1.125rem !important;
+  font-size: 0.9375rem !important;
+  letter-spacing: -0.005em;
+}
+[data-ui='top-tabs-pages'] [data-ui='nav-item'][aria-current='page'] {
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25) !important;
+}
+/* Settings and profile: two glass circles, no capsule round them. */
+[data-ui='top-tabs'] [data-ui='top-tabs-end'] {
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+}
+[data-ui='top-tabs-end'] [data-ui='top-tabs-actions'] {
+  gap: 0.5rem !important;
+}
+[data-ui='top-tabs-end'] [data-ui='nav-item'] {
+  width: 2.875rem !important;
+  height: 2.875rem !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  background: rgb(30 30 34 / 0.5) !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.14) !important;
+}
+@supports (backdrop-filter: blur(1px)) {
+  html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='nav-item'] {
+    backdrop-filter: blur(var(--tf-blur)) saturate(1.6);
+  }
+}
+[data-ui='top-tabs-end'] [data-ui='nav-item'] > span:first-child {
+  width: auto !important;
+}
+[data-ui='top-tabs-end'] [data-ui='avatar'] {
+  width: 2.375rem !important;
+  height: 2.375rem !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 13. Player
+ * ------------------------------------------------------------------------- */
+
+/* Top: the title in bold with the episode under it, buttons as glass circles. */
+[data-ui='player-top-bar'] {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.2) 60%, transparent) !important;
+}
+[data-ui='player-title'] [data-name='name'] {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+[data-ui='player-title'] [data-name='detail'] {
+  color: rgb(255 255 255 / 0.7) !important;
+}
+[data-ui='player-title'],
+[data-ui='player-clock'] {
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+}
+[data-ui='player-top-bar'] [data-ui='player-button'] {
+  background: rgb(30 30 34 / 0.45) !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+}
+
+/* Bottom: a floating glass panel instead of a dark fade. */
+html:not([data-tv]) [data-ui='player-bottom-bar'] {
+  left: 1.25rem !important;
+  right: 1.25rem !important;
+  bottom: max(1.25rem, env(safe-area-inset-bottom)) !important;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 0.75rem 1rem 0.5rem !important;
+  border-radius: 24px;
+  background: rgb(28 28 32 / 0.62) !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 20px 50px rgb(0 0 0 / 0.45);
+}
+@supports (backdrop-filter: blur(1px)) {
+  html:not([data-tv]) [data-ui='player-bottom-bar'] {
+    background: rgb(28 28 32 / 0.45) !important;
+    backdrop-filter: blur(30px) saturate(1.7);
+  }
+}
+
+/* Desktop: one row, as Apple lays it out —
+   play and skip, elapsed time, the scrubber, end time, then the rest. */
+@media (min-width: 1024px) {
+  html:not([data-tv]) [data-ui='player-bottom-bar'] {
+    display: flex !important;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 999px;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] > [data-ui='player-info'],
+  html:not([data-tv]) [data-ui='player-bottom-bar'] > div:last-child {
+    display: contents !important;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] > div:last-child > div:first-child {
+    order: 1;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-time'] {
+    order: 2;
+    margin-inline: 0.5rem 0.25rem !important;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='seek-bar'] {
+    order: 3;
+    flex: 1 1 auto;
+    min-width: 6rem;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-ends'] {
+    order: 4;
+    margin-inline: 0.25rem 0.5rem;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='volume'] {
+    order: 5;
+  }
+  html:not([data-tv]) [data-ui='player-bottom-bar'] > div:last-child > div:last-child {
+    order: 6;
+    margin-inline-start: 0 !important;
+  }
+}
+
+/* Times: small, bright, even digits. */
+:is([data-ui='player-time'], [data-ui='player-ends']) {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: rgb(255 255 255 / 0.8) !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-ui='player-time'] span {
+  color: rgb(255 255 255 / 0.5) !important;
+}
+
+/* Scrubber: a thicker rounded line, white, that swells under the pointer. */
+[data-ui='seek-bar-track'] {
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: rgb(255 255 255 / 0.22) !important;
+  transition: height 160ms var(--tf-ease) !important;
+}
+[data-ui='seek-bar']:is(:hover, :focus-visible) [data-ui='seek-bar-track'] {
+  height: 10px !important;
+}
+[data-ui='seek-bar-buffered'] {
+  background: rgb(255 255 255 / 0.3) !important;
+}
+[data-ui='seek-bar-progress'] {
+  background: #fff !important;
+}
+[data-ui='seek-bar-thumb'] {
+  opacity: 0 !important;
+}
+[data-ui='seek-bar']:is(:hover, :focus-visible) [data-ui='seek-bar-thumb'] {
+  opacity: 1 !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4) !important;
+}
+[data-ui='volume-track'] {
+  height: 5px !important;
+  background: rgb(255 255 255 / 0.22) !important;
+}
+
+/* Buttons: plain white icons on a soft circle when pointed at. */
+[data-ui='player-button'] {
+  color: #fff !important;
+  transition: background-color 160ms, transform 160ms var(--tf-ease) !important;
+}
+[data-ui='player-button']:hover {
+  background: rgb(255 255 255 / 0.16) !important;
+}
+[data-ui='player-button']:focus-visible {
+  background: #fff !important;
+  color: #000 !important;
+  outline: none !important;
+}
+[data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='play'] {
+  font-size: 1.5rem !important;
+}
+
+/* Touch screens: the centre buttons are glass circles. */
+[data-ui='player-middle-button'] {
+  background: rgb(30 30 34 / 0.45) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.16);
+}
+@supports (backdrop-filter: blur(1px)) {
+  html:not([data-tv]) [data-ui='player-middle-button'] {
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
+}
+
+/* Paused: the picture dims from the left, and the episode details sit over it. */
+[data-ui='pause-screen'] {
+  background: linear-gradient(to right, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0.15)) !important;
+}
+[data-ui='pause-episode'] {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: rgb(255 255 255 / 0.65) !important;
+}
+[data-ui='pause-episode-title'] {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+[data-ui='pause-overview'] {
+  color: rgb(255 255 255 / 0.8) !important;
+  line-height: 1.5;
+  max-width: 36rem;
+}
+
+/* TV: the app's own TV player layout, with white instead of the accent. */
+html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
+  background: #fff !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 14. Search
+ * ------------------------------------------------------------------------- */
+/* A big rounded field across the top, like the Apple TV app's. */
+[data-page='search'] [data-ui='search-input'] {
+  height: 3.5rem !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: rgb(255 255 255 / 0.1) !important;
+  font-size: 1.125rem !important;
+  padding-inline-start: 3.25rem !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12) !important;
+  transition: background-color var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease) !important;
+}
+[data-page='search'] [data-ui='search-input']:focus {
+  background: rgb(255 255 255 / 0.16) !important;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55) !important;
+  outline: none !important;
+}
+[data-page='search'] [data-ui='search-input']::placeholder {
+  color: rgb(255 255 255 / 0.45) !important;
+}
+[data-page='search'] .UI-Input__inputContainer > .UI-Input__addons--icon {
+  width: 3.5rem !important;
+  font-size: 1.25rem !important;
+  color: rgb(255 255 255 / 0.6) !important;
+}
+@media (min-width: 1024px) {
+  [data-page='search'] [data-ui='page-body'] > div:has([data-ui='search-input']) {
+    max-width: 46rem !important;
+    margin-inline: auto !important;
+    margin-top: 0.5rem !important;
+  }
+  /* The field says what the page is. */
+  [data-page='search'] [data-ui='page-title'] {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* People: round headshots, names under them. */
+[data-ui='person-card-image'] {
+  border-radius: 999px !important;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+[data-ui='person-card-name'] {
+  font-weight: 600 !important;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+ * 15. Calendar
+ * ------------------------------------------------------------------------- */
+[data-ui='calendar-grid'] {
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+}
+[data-ui='calendar-day'] {
+  border-radius: var(--tf-radius) !important;
+  background: rgb(255 255 255 / 0.04) !important;
+  transition: transform var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease), background-color var(--tf-time) !important;
+}
+@media (hover: hover) {
+  html:not([data-tv]) [data-ui='calendar-day'][role='button']:hover {
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 0 18px 36px rgb(0 0 0 / 0.55);
+  }
+}
+[data-ui='calendar-day'][data-today] {
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.7);
+}
+[data-ui='calendar-day-art'] {
+  opacity: 0.7 !important;
+}
+[data-ui='calendar-entry'] p:first-child {
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+[data-ui='calendar-month'] {
+  font-size: 1.375rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+[data-ui='calendar-nav'] button {
+  background: rgb(255 255 255 / 0.1) !important;
+  border: 0 !important;
+}
+[data-ui='calendar-nav'] button:hover {
+  background: #fff !important;
+  color: #000 !important;
 }
