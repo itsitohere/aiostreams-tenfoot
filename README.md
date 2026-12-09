@@ -22,7 +22,7 @@ jsDelivr can take up to about 12 hours to serve a new version at `@main`. To get
 | Theme → Accent | `#ffffff` |
 | Theme → Background | `#000000` |
 | Theme → Background from artwork | Off, for Apple's plain black pages (on still works) |
-| Theme → Glass surface | Frosted glass (or Liquid glass on a fast computer, closest to Apple's current look) |
+| Theme → Glass surface | Frosted glass |
 | Interface → On wide screens | Top tabs |
 | Interface → Top bar | Floating pills |
 | Interface → Tab names | Shown (the tabs are words, like Apple TV; hidden keeps the icons) |
