@@ -26,6 +26,7 @@
  *  14. Search
  *  15. Calendar
  *  16. Collections and search suggestions
+ *  17. Cast
  */
 
 /* ---------------------------------------------------------------------------
@@ -1439,4 +1440,86 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
 }
 [data-ui='search-suggestion'] {
   border-radius: 12px !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 17. Cast: five faces, close to the title
+ * ------------------------------------------------------------------------- */
+/* Five people, small round photos, no crew row, no arrows. */
+[data-ui='item-page'] [data-ui='media-row'][data-row='crew'] {
+  display: none !important;
+}
+[data-ui='item-page'] [data-row='cast'] [data-ui='media-row-item'] {
+  flex-basis: 7rem !important;
+  max-width: 7rem !important;
+}
+[data-ui='item-page'] [data-row='cast'] [data-ui='media-row-item']:nth-child(n + 6),
+[data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] {
+  display: none !important;
+}
+[data-ui='item-page'] [data-row='cast'] [data-ui='media-row-title'] {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.6) !important;
+}
+[data-ui='item-page'] [data-row='cast'] .UI-Carousel__innerContent {
+  margin-top: 0.5rem !important;
+}
+[data-ui='item-page'] [data-row='cast'] [data-ui='person-card-image'] {
+  width: 4rem !important;
+  height: 4rem !important;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12) !important;
+  --tw-ring-color: transparent !important;
+  transition: transform var(--tf-time) var(--tf-ease) !important;
+}
+@media (hover: hover) {
+  html:not([data-tv]) [data-ui='item-page'] [data-row='cast'] [data-ui='person-card']:hover [data-ui='person-card-image'] {
+    transform: scale(1.08);
+  }
+}
+[data-ui='item-page'] [data-row='cast'] [data-ui='person-card-name'] {
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3;
+  text-decoration: none !important;
+  -webkit-line-clamp: 2 !important;
+}
+[data-ui='item-page'] [data-row='cast'] [data-ui='person-card-role'] {
+  font-size: 0.6875rem !important;
+  color: rgb(255 255 255 / 0.55) !important;
+  -webkit-line-clamp: 1 !important;
+}
+[data-ui='item-page'] [data-row='cast'] :is([data-ui='person-card-name'], [data-ui='person-card-role'], [data-ui='media-row-title']) {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 12px rgb(0 0 0 / 0.5);
+}
+
+/* Moved up: straight under the title, before the episodes. */
+[data-ui='item-page'] [data-ui='item-body'] {
+  display: flex;
+  flex-direction: column;
+}
+[data-ui='item-page'] [data-ui='item-body'] > [data-ui='item-header'] {
+  order: -2;
+}
+[data-ui='item-page'] [data-ui='item-body'] > [data-row='cast'] {
+  order: -1;
+  margin-top: 2rem !important;
+}
+
+/* Wide screens: across from the buttons, on the right of the artwork. */
+@media (min-width: 1440px) {
+  [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-body'] > [data-row='cast'] {
+    position: absolute;
+    right: 2.5rem;
+    top: calc(100vh - var(--top-bar, 0px) - 5rem - 10.25rem);
+    top: calc(100svh - var(--top-bar, 0px) - 5rem - 10.25rem);
+    width: 36rem;
+    margin: 0 !important;
+    z-index: 2;
+  }
+  [data-ui='item-page']:not([data-type='BoxSet']) [data-row='cast'] .UI-Carousel__content {
+    margin-inline-end: 0 !important;
+  }
 }
