@@ -25,6 +25,7 @@
  *  13. Player
  *  14. Search
  *  15. Calendar
+ *  16. Collections and search suggestions
  */
 
 /* ---------------------------------------------------------------------------
@@ -665,7 +666,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 /* ---------------------------------------------------------------------------
  * 7. Title page: the artwork fills the screen, the title sits bottom-left
  * ------------------------------------------------------------------------- */
-[data-ui='item-backdrop'] {
+[data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-backdrop'] {
   height: calc(100vh + var(--top-bar, 0px)) !important;
   height: calc(100svh + var(--top-bar, 0px)) !important;
 }
@@ -673,17 +674,17 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   html[data-nav='top'] [data-ui='item-page'] [data-ui='item-backdrop'] {
     left: -2.5rem !important;
   }
-  [data-ui='item-page'] [data-ui='item-backdrop'] [data-ui='backdrop-frame'] {
+  [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-backdrop'] [data-ui='backdrop-frame'] {
     width: 100% !important;
     max-width: none !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
   }
   /* The header fills the first screen, and its text sits at the bottom. */
-  [data-ui='item-body'] {
+  [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-body'] {
     padding-top: 0 !important;
   }
-  [data-ui='item-header'] {
+  [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-header'] {
     min-height: calc(100vh - var(--top-bar, 0px) - 5rem);
     min-height: calc(100svh - var(--top-bar, 0px) - 5rem);
     align-items: flex-end !important;
@@ -1418,4 +1419,24 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
 [data-ui='calendar-nav'] button:hover {
   background: #fff !important;
   color: #000 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 16. Collections and search suggestions
+ * ------------------------------------------------------------------------- */
+/* Collections keep the app's own banner (its cover collage, at its own height);
+   only the shading and buttons follow the theme. */
+[data-ui='item-page'][data-type='BoxSet'] [data-ui='item-header'] {
+  align-items: flex-end;
+}
+
+/* Suggestions and recent searches sit under the field, at its width. */
+@media (min-width: 1024px) {
+  [data-page='search'] :is([data-ui='search-suggestions'], [data-ui='search-history'], [data-ui='search-link']) {
+    max-width: 46rem !important;
+    margin-inline: auto !important;
+  }
+}
+[data-ui='search-suggestion'] {
+  border-radius: 12px !important;
 }
