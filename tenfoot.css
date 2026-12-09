@@ -671,6 +671,19 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   height: calc(100vh + var(--top-bar, 0px)) !important;
   height: calc(100svh + var(--top-bar, 0px)) !important;
 }
+/* Desktop: the artwork ends just under the buttons and fades fully to black
+   there, so everything further down sits on the plain page. */
+@media (min-width: 1024px) {
+  [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-backdrop'] {
+    height: calc(100vh - 3rem) !important;
+    height: calc(100svh - 3rem) !important;
+  }
+  [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-backdrop-shade'][data-name='bottom'] {
+    height: 55% !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.95) 8%, rgb(0 0 0 / 0.8) 20%, rgb(0 0 0 / 0.52) 40%, rgb(0 0 0 / 0.22) 65%, transparent 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.95) 8%, rgb(0 0 0 / 0.8) 20%, rgb(0 0 0 / 0.52) 40%, rgb(0 0 0 / 0.22) 65%, transparent 100%) !important;
+  }
+}
 @media (min-width: 1024px) {
   html[data-nav='top'] [data-ui='item-page'] [data-ui='item-backdrop'] {
     left: -2.5rem !important;
