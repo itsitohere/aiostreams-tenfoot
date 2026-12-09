@@ -20,6 +20,7 @@
  *   8. Larger rows and card preview (desktop)
  *   9. TV
  *  10. Calendar
+ *  11. Bright artwork and phones
  */
 
 /* ---------------------------------------------------------------------------
@@ -1007,5 +1008,58 @@ html[data-tv] :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end'], [data-ui
   html:not([data-tv]) [data-page='calendar'] [data-ui='calendar-day'] [data-ui='calendar-entry'] p:last-child,
   html:not([data-tv]) [data-page='calendar'] [data-ui='calendar-day'] li:not(:has(a)) {
     font-size: 0.8125rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 11. Readable on bright artwork, and a shorter summary on phones
+ * ------------------------------------------------------------------------- */
+
+/* A soft shadow under the text over artwork, so it holds up on light pictures. */
+:is([data-ui='hero-content'], [data-ui='item-heading']) :is(p, span, [data-ui='overview'], [data-ui='hero-meta'], [data-ui='item-meta']) {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 14px rgb(0 0 0 / 0.55);
+}
+:is([data-ui='hero-logo'], [data-ui='item-logo']) {
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 4px 22px rgb(0 0 0 / 0.5)) !important;
+}
+
+/* Phones and narrow windows: the text sits over the middle of the picture,
+   so the dark fade starts higher and goes deeper. */
+@media (max-width: 1023px) {
+  [data-ui='item-backdrop-shade'][data-name='bottom'],
+  [data-page='home'] [data-ui='hero-shade'][data-name='bottom'] {
+    height: 78% !important;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      rgb(0 0 0 / 0.96) 22%,
+      rgb(0 0 0 / 0.86) 42%,
+      rgb(0 0 0 / 0.62) 62%,
+      rgb(0 0 0 / 0.3) 80%,
+      transparent 100%
+    ) !important;
+    mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      rgb(0 0 0 / 0.96) 22%,
+      rgb(0 0 0 / 0.86) 42%,
+      rgb(0 0 0 / 0.62) 62%,
+      rgb(0 0 0 / 0.3) 80%,
+      transparent 100%
+    ) !important;
+  }
+  /* Three lines of summary; More opens the rest. */
+  [data-ui='item-page'] [data-ui='overview'] {
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+  }
+  [data-ui='item-page'] [data-ui='overview'] > p {
+    max-height: 3lh !important;
+  }
+  [data-page='home'] [data-ui='hero-overview'] {
+    font-size: 0.9375rem !important;
+  }
+  [data-ui='item-tagline'] {
+    font-size: 0.9375rem !important;
   }
 }
