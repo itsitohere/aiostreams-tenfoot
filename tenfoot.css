@@ -1809,3 +1809,39 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
     mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
   }
 }
+
+/* Cast on wide screens: the first face lines up under "Cast", the last one
+   under the arrows, five fitting exactly so paging never shows half a face. */
+@media (min-width: 1280px) {
+  [data-ui='item-page'] [data-ui='item-body'] > [data-row='cast'] {
+    width: 32.5rem !important;
+  }
+  [data-ui='item-page'] [data-row='cast'] .UI-Carousel__content {
+    width: 34rem !important;
+    margin-inline: -0.75rem !important;
+    padding-inline: 0 !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 0.75rem), transparent 100%) !important;
+    mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 0.75rem), transparent 100%) !important;
+  }
+  /* The heading row ends where the faces end. */
+  [data-ui='item-page'] [data-row='cast'] .UI-Carousel__root > div:first-child:not(.UI-Carousel__content) {
+    margin-inline-end: 0 !important;
+    padding-inline-end: 0 !important;
+  }
+  [data-ui='item-page'] [data-row='cast'] .UI-Carousel__innerContent {
+    margin-inline-start: -1rem !important;
+    padding-inline-start: 0 !important;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-item'] {
+    padding-inline-start: 1rem !important;
+    flex-basis: 7rem !important;
+    max-width: 7rem !important;
+  }
+}
+
+/* A row's heading and arrows stay above its cards' lift room, so the arrows
+   can always be clicked. */
+.UI-Carousel__root > div:first-child:not(.UI-Carousel__content) {
+  position: relative;
+  z-index: 2;
+}
