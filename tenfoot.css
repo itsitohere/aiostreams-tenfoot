@@ -1863,31 +1863,24 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-p
 html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] {
   grid-column: 3;
   justify-self: start !important;
-  position: relative;
   gap: 0.25rem !important;
   padding: 4px 6px 4px 0.625rem !important;
   border-radius: 0 999px 999px 0 !important;
-  background: rgb(30 30 34 / 0.5) !important;
+  /* A blur or a position here would trap the corner window buttons inside it. */
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  /* Matches the frosted half beside it without blurring. */
+  background-color: rgb(34 34 38 / 0.82) !important;
+  /* A hairline between the pages and the rest. */
+  background-image: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.16)) !important;
+  background-size: 1px 44% !important;
+  background-position: left center !important;
+  background-repeat: no-repeat !important;
   box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.14), inset 0 -0.5px 0 rgb(255 255 255 / 0.14), inset -0.5px 0 0 rgb(255 255 255 / 0.14), 0 10px 30px rgb(0 0 0 / 0.25) !important;
 }
 /* The seam: no edge on the inside, so the two halves read as one capsule. */
 html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'] {
   box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.14), inset 0 -0.5px 0 rgb(255 255 255 / 0.14), inset 0.5px 0 0 rgb(255 255 255 / 0.14), 0 10px 30px rgb(0 0 0 / 0.25) !important;
-}
-/* A hairline between the pages and the rest. */
-html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end']::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  top: 28%;
-  bottom: 28%;
-  width: 1px;
-  background: rgb(255 255 255 / 0.16);
-}
-@supports (backdrop-filter: blur(1px)) {
-  html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] {
-    backdrop-filter: blur(var(--tf-blur)) saturate(1.6) !important;
-  }
 }
 /* Settings, profile and window buttons sit inside as plain icons. */
 html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] [data-ui='nav-item'] {
