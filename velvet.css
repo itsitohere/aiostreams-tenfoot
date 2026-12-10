@@ -215,16 +215,16 @@ body:has([data-name='favourites'][data-state$='open'], [data-name='favourites'] 
   --aio-tooltip-label: 'Library';
   font-size: 0 !important;
 }
-body:has([data-ui='item-page'] [aria-label='Add favourite'][data-state$='open']) .UI-Tooltip__root {
+body:has([data-ui='item-page'] [aria-label^='Add favo'][data-state$='open']) .UI-Tooltip__root {
   --aio-tooltip-label: 'Add to Library';
   font-size: 0 !important;
 }
-body:has([data-ui='item-page'] [aria-label='Remove favourite'][data-state$='open']) .UI-Tooltip__root {
+body:has([data-ui='item-page'] [aria-label^='Remove favo'][data-state$='open']) .UI-Tooltip__root {
   --aio-tooltip-label: 'Remove from Library';
   font-size: 0 !important;
 }
 body:has([data-name='favourites'][data-state$='open'], [data-name='favourites'] [data-state$='open']) .UI-Tooltip__root::after,
-body:has([data-ui='item-page'] [aria-label$=' favourite'][data-state$='open']) .UI-Tooltip__root::after {
+body:has([data-ui='item-page'] :is([aria-label$=' favourite'], [aria-label$=' favorite'])[data-state$='open']) .UI-Tooltip__root::after {
   content: var(--aio-tooltip-label);
   font-size: 0.875rem !important;
   line-height: 1.25rem;
@@ -253,11 +253,11 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:fir
 html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:last-child:not(:first-child)::after {
   text-align: start !important;
 }
-[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)), [aria-label$=' favourite'] + :is(span, div, p, label):not(:has(*)), [aria-label$=' favourite'] + :is(span, div, p, label) :is(span, div, p, label):not(:has(*))) {
+[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label) :is(span, div, p, label):not(:has(*))) {
   position: relative !important;
   visibility: hidden !important;
 }
-[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)), [aria-label$=' favourite'] + :is(span, div, p, label):not(:has(*)), [aria-label$=' favourite'] + :is(span, div, p, label) :is(span, div, p, label):not(:has(*)))::after {
+[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label) :is(span, div, p, label):not(:has(*)))::after {
   content: 'Library';
   position: absolute;
   inset: 0;
@@ -1129,7 +1129,7 @@ html[data-tv] [data-ui='wide-card']:has([data-ui='open-card']) [data-ui='wide-ca
  * ------------------------------------------------------------------------- */
 
 /* A soft shadow under the text over artwork, so it holds up on light pictures. */
-:is([data-ui='hero-content'], [data-ui='item-heading']) :is(p, span, [data-ui='overview'], [data-ui='hero-meta'], [data-ui='item-meta']) {
+:is([data-ui='hero-content'], [data-ui='item-heading']) :is(p, span, [data-ui='overview'], [data-ui='hero-meta'], [data-ui='item-meta']):not(button *) {
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 14px rgb(0 0 0 / 0.55);
 }
 :is([data-ui='hero-logo'], [data-ui='item-logo']) {
@@ -1139,8 +1139,12 @@ html[data-tv] [data-ui='wide-card']:has([data-ui='open-card']) [data-ui='wide-ca
 /* Phones and narrow windows: the text sits over the middle of the picture,
    so the dark fade starts higher and goes deeper. */
 @media (max-width: 1023px) {
-  html:not([data-tv]) [data-ui='item-backdrop-shade'][data-name='bottom'],
   html:not([data-tv]) [data-page='home'] [data-ui='hero-shade'][data-name='bottom'] {
+    height: 70% !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.9) 22%, rgb(0 0 0 / 0.6) 48%, rgb(0 0 0 / 0.25) 74%, transparent 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.9) 22%, rgb(0 0 0 / 0.6) 48%, rgb(0 0 0 / 0.25) 74%, transparent 100%) !important;
+  }
+  html:not([data-tv]) [data-ui='item-backdrop-shade'][data-name='bottom'] {
     height: 88% !important;
     -webkit-mask-image: linear-gradient(
       to top,
@@ -1163,19 +1167,11 @@ html[data-tv] [data-ui='wide-card']:has([data-ui='open-card']) [data-ui='wide-ca
   }
   /* Bright pictures: the artwork dims a touch, the fade reaches higher, and the
      words get a heavier shadow. */
-  html:not([data-tv]) :is([data-ui='item-backdrop-image'], [data-ui='hero-backdrop']) {
-    filter: brightness(0.78) !important;
+  html:not([data-tv]) [data-ui='item-backdrop-image'] {
+    filter: brightness(0.8) !important;
   }
-  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop']::after,
-  html:not([data-tv]) [data-page='home'] [data-ui='hero-art']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse 120% 70% at 50% 78%, rgb(0 0 0 / 0.5), transparent 70%);
-  }
-  html:not([data-tv]) :is([data-ui='hero-content'], [data-ui='item-heading']) :is(p, span, [data-ui='overview'], [data-ui='hero-meta'], [data-ui='item-meta'], [data-ui='item-tagline']) {
-    text-shadow: 0 1px 2px rgb(0 0 0 / 0.8), 0 0 12px rgb(0 0 0 / 0.65), 0 2px 24px rgb(0 0 0 / 0.6) !important;
+  html:not([data-tv]) :is([data-ui='hero-content'], [data-ui='item-heading']) :is(p, span, [data-ui='overview'], [data-ui='hero-meta'], [data-ui='item-meta'], [data-ui='item-tagline']):not(button *) {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.7), 0 0 10px rgb(0 0 0 / 0.45), 0 2px 20px rgb(0 0 0 / 0.45) !important;
   }
   html:not([data-tv]) :is([data-ui='hero-logo'], [data-ui='item-logo']) {
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7)) drop-shadow(0 0 14px rgb(0 0 0 / 0.55)) drop-shadow(0 4px 30px rgb(0 0 0 / 0.6)) !important;
@@ -2269,4 +2265,37 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window
     width: 0;
     opacity: 0;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * 24. Library, everywhere "Favourite" still showed
+ * ------------------------------------------------------------------------- */
+/* The caption under the folder on the phone title page, and in its More sheet. */
+[data-ui$='-action']:not([data-ui='item-action'])[data-name='favourite'] > span:last-child,
+body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title {
+  position: relative !important;
+  visibility: hidden !important;
+}
+[data-ui$='-action']:not([data-ui='item-action'])[data-name='favourite'] > span:last-child::after,
+body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title::after {
+  content: 'Library';
+  position: absolute;
+  inset: 0;
+  visibility: visible !important;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  white-space: nowrap;
+}
+body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title::after {
+  content: 'Random pick';
+}
+/* Tooltips and labels on the heart wherever else it appears. */
+body:has([aria-label^='Add favo'][data-state$='open']) .UI-Tooltip__root {
+  --aio-tooltip-label: 'Add to Library';
+  font-size: 0 !important;
+}
+body:has([aria-label^='Remove favo'][data-state$='open']) .UI-Tooltip__root {
+  --aio-tooltip-label: 'Remove from Library';
+  font-size: 0 !important;
 }
