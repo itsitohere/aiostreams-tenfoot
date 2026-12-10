@@ -30,6 +30,7 @@
  *  18. Landscape cards
  *  19. Big screens
  *  20. Summary, More panel, cast paging
+ *  21. No downloads, quieter cast row
  */
 
 /* ---------------------------------------------------------------------------
@@ -1834,5 +1835,35 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   }
   [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child::after {
     content: 'More';
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 21. No downloads; a quieter cast row
+ * ------------------------------------------------------------------------- */
+/* Downloads aren't used: no button, menu or card-menu entry for them. */
+[data-ui='download-button'],
+[data-ui='download-menu'],
+[data-ui='item-action'][data-name='download'],
+[data-name='download']:is([data-ui='item-quick-action'], [data-ui='item-action-caption'], div),
+[data-ui='item-menu'] :is([data-name='download'], [data-name='downloads']) {
+  display: none !important;
+}
+
+/* The faces fade out at the row's edges instead of being cut off straight. */
+@media (min-width: 1280px) {
+  [data-ui='item-page'] [data-row='cast'] .UI-Carousel__content {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
+  }
+  /* More: a smaller circle, level with the faces. */
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child {
+    width: 3rem !important;
+    height: 3rem !important;
+    margin-top: 1.625rem;
+    font-size: 1rem;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child::after {
+    top: calc(100% + 0.6875rem);
   }
 }
