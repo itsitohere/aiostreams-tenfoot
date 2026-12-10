@@ -1,4 +1,4 @@
-# Velvet
+# tvOS Style
 
 A custom CSS theme for the [AIOStreams](https://github.com/Viren070/AIOStreams) app, loosely based on the Apple TV app: black pages, white as the only accent, big artwork and a small floating top bar. It works on desktop (browser and the Windows app), phones and Android TV.
 
@@ -10,7 +10,7 @@ Made with Claude (Anthropic's AI), with me testing and picking what stays. Built
 2. Paste this, apply it and press **Keep**:
 
 ```
-https://cdn.jsdelivr.net/gh/itsitohere/aiostreams-velvet@main/velvet.css
+https://cdn.jsdelivr.net/gh/itsitohere/aiostreams-tvos-style@main/tvos-style.css
 ```
 
 jsDelivr can take up to about 12 hours to pick up a change at `@main`. Put a commit hash in place of `main` to get a specific version straight away.
@@ -44,7 +44,7 @@ jsDelivr can take up to about 12 hours to pick up a change at `@main`. Put a com
 
 - **Desktop:** everything above.
 - **Phone:** same look, adjusted for touch, with extra shading so text stays readable on bright artwork.
-- **Android TV:** keeps the app's own TV sizes and layout, in Velvet's colours, without blur. Focused cards lift with a white edge.
+- **Android TV:** keeps the app's own TV sizes and layout, in the theme's colours, without blur. Focused cards lift with a white edge.
 
 ## Tweaking
 

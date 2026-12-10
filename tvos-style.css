@@ -1,6 +1,6 @@
 /*
- * Velvet — a CSS theme for the AIOStreams app, loosely based on the Apple TV app
- * https://github.com/itsitohere/aiostreams-velvet
+ * tvOS Style — a CSS theme for the AIOStreams app, loosely based on the Apple TV app
+ * https://github.com/itsitohere/aiostreams-tvos-style
  *
  * Black pages, white as the only accent, an icon capsule for the top bar,
  * big artwork, and cards that lift a bit when you point at them. Works on
@@ -52,7 +52,7 @@
   /* Fonts: Apple's own on a Mac, iPhone or iPad; Inter with optical sizes
      elsewhere, then the Inter the app ships if the download is blocked. */
   --vt-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Velvet Inter', Inter, 'Segoe UI', Roboto, sans-serif;
+    'Theme Inter', Inter, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Off Apple devices: Inter with its optical sizes (Inter 4 from jsDelivr), so
@@ -60,7 +60,7 @@
    the way Apple's SF Pro Display and SF Pro Text split. Apple devices skip
    this and use SF itself. */
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -69,7 +69,7 @@
 }
 
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -78,7 +78,7 @@
 }
 
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -87,7 +87,7 @@
 }
 
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -96,7 +96,7 @@
 }
 
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -105,7 +105,7 @@
 }
 
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -114,7 +114,7 @@
 }
 
 @font-face {
-  font-family: 'Velvet Inter';
+  font-family: 'Theme Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
