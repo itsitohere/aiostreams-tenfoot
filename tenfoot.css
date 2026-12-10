@@ -31,6 +31,7 @@
  *  19. Big screens
  *  20. Summary, More panel, cast paging
  *  21. No downloads, cast fade
+ *  22. One centred capsule
  */
 
 /* ---------------------------------------------------------------------------
@@ -1844,4 +1845,83 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
 .UI-Carousel__root > div:first-child:not(.UI-Carousel__content) {
   position: relative;
   z-index: 2;
+}
+
+/* ---------------------------------------------------------------------------
+ * 22. One capsule in the middle: pages, settings, profile and window buttons
+ * ------------------------------------------------------------------------- */
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] > div:last-child {
+  grid-template-columns: 1fr auto auto 1fr !important;
+  column-gap: 0 !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'] {
+  grid-column: 2;
+  border-radius: 999px 0 0 999px !important;
+  padding-inline-end: 0.375rem !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] {
+  grid-column: 3;
+  justify-self: start !important;
+  position: relative;
+  gap: 0.25rem !important;
+  padding: 4px 6px 4px 0.625rem !important;
+  border-radius: 0 999px 999px 0 !important;
+  background: rgb(30 30 34 / 0.5) !important;
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.14), inset 0 -0.5px 0 rgb(255 255 255 / 0.14), inset -0.5px 0 0 rgb(255 255 255 / 0.14), 0 10px 30px rgb(0 0 0 / 0.25) !important;
+}
+/* The seam: no edge on the inside, so the two halves read as one capsule. */
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'] {
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.14), inset 0 -0.5px 0 rgb(255 255 255 / 0.14), inset 0.5px 0 0 rgb(255 255 255 / 0.14), 0 10px 30px rgb(0 0 0 / 0.25) !important;
+}
+/* A hairline between the pages and the rest. */
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 28%;
+  bottom: 28%;
+  width: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+@supports (backdrop-filter: blur(1px)) {
+  html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] {
+    backdrop-filter: blur(var(--tf-blur)) saturate(1.6) !important;
+  }
+}
+/* Settings, profile and window buttons sit inside as plain icons. */
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] [data-ui='nav-item'] {
+  width: 2.375rem !important;
+  height: 2.375rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] [data-ui='nav-item']:hover {
+  background: rgb(255 255 255 / 0.12) !important;
+  color: #fff !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-end'] [data-ui='avatar'] {
+  width: 1.875rem !important;
+  height: 1.875rem !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-divider'] {
+  height: 1.25rem !important;
+  margin-inline: 0.25rem !important;
+  background: rgb(255 255 255 / 0.16) !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window-buttons'] {
+  gap: 0 !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window-buttons'] button {
+  width: 2.375rem !important;
+  height: 2.375rem !important;
+  border-radius: 999px !important;
+  color: rgb(255 255 255 / 0.75) !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window-buttons'] button:hover {
+  background: rgb(255 255 255 / 0.12) !important;
+  color: #fff !important;
+}
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window-buttons'] button:last-child:hover {
+  background: #e5484d !important;
 }
