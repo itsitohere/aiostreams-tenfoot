@@ -21,7 +21,7 @@ jsDelivr can take up to about 12 hours to pick up a change at `@main`. Put a com
 |---|---|
 | Theme → Accent | `#ffffff` |
 | Theme → Background | `#000000` |
-| Theme → Background from artwork | Off (on works too) |
+| Theme → Background from artwork | Title pages (the colour of each title's artwork behind its page) |
 | Theme → Glass surface | Frosted glass |
 | Interface → On wide screens | Top tabs |
 | Interface → Top bar | Floating pills |
