@@ -29,6 +29,7 @@
  *  17. Cast
  *  18. Landscape cards
  *  19. Big screens
+ *  20. Summary, More panel, cast paging
  */
 
 /* ---------------------------------------------------------------------------
@@ -1469,9 +1470,12 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
   flex-basis: 7rem !important;
   max-width: 7rem !important;
 }
-[data-ui='item-page'] [data-row='cast'] [data-ui='media-row-item']:nth-child(n + 6),
-[data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] {
-  display: none !important;
+/* Phones and small windows: five, no arrows. */
+@media (max-width: 1279px) {
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-item']:nth-child(n + 6),
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] {
+    display: none !important;
+  }
 }
 [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-title'] {
   font-size: 0.8125rem !important;
@@ -1706,5 +1710,129 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   }
   [data-ui='item-action'][data-name='play'] {
     min-width: 16rem !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 20. Summary ellipsis, the bigger "More" panel, cast paging
+ * ------------------------------------------------------------------------- */
+/* A cut-off summary ends in "…" before More. */
+[data-ui='overview-more'] {
+  padding-inline-start: 1.75rem !important;
+}
+[data-ui='overview-more']::before {
+  content: '…';
+  position: absolute;
+  inset-inline-start: 0.125rem;
+  color: rgb(255 255 255 / 0.82);
+  font-weight: 400;
+  text-shadow: inherit;
+}
+[data-ui='overview-more'] {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+[data-ui='overview-more']:hover {
+  text-decoration: underline;
+}
+
+/* The full summary: a bigger glass panel with readable text. */
+[data-ui='overview-popover'] {
+  width: 38rem !important;
+  max-height: min(40rem, var(--radix-popover-content-available-height)) !important;
+  border-radius: 20px !important;
+  border: 0 !important;
+  background: rgb(28 28 32 / 0.92) !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 30px 70px rgb(0 0 0 / 0.6) !important;
+}
+@supports (backdrop-filter: blur(1px)) {
+  html:not([data-tv]) [data-ui='overview-popover'] {
+    background: rgb(28 28 32 / 0.72) !important;
+    backdrop-filter: blur(30px) saturate(1.6);
+  }
+}
+[data-ui='overview-popover'] > div:last-child {
+  padding: 1.5rem !important;
+  padding-top: 5rem !important;
+}
+[data-ui='overview-popover'] > div:last-child > div:first-child > p:first-child {
+  color: #fff !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+[data-ui='overview-popover'] > div:last-child > div:first-child > p + p {
+  font-size: 0.9375rem !important;
+}
+[data-ui='overview-text'] {
+  font-size: 1.0625rem !important;
+  line-height: 1.6 !important;
+  color: rgb(255 255 255 / 0.85) !important;
+}
+[data-ui='dialog'][data-name='overview'] [data-ui='overview-text'] {
+  font-size: 1rem !important;
+}
+
+/* No divider before the site links. */
+[data-ui='item-actions-divider'] {
+  display: none !important;
+}
+
+/* Cast on wide screens: five at a time, then a "More" circle that pages on. */
+@media (min-width: 1280px) {
+  [data-ui='item-page'] [data-ui='item-body'] > [data-row='cast'] {
+    position: relative;
+    width: 42rem;
+  }
+  [data-ui='item-page'] [data-row='cast'] .UI-Carousel__content {
+    width: calc(5 * 7rem + 1rem);
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] {
+    display: flex !important;
+    position: absolute;
+    inset-inline-end: 0;
+    top: 2.75rem;
+    gap: 0.75rem;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button {
+    position: relative;
+    width: 4.5rem !important;
+    height: 4.5rem !important;
+    border-radius: 999px !important;
+    margin-top: 0.75rem;
+    background: rgb(255 255 255 / 0.1) !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.16) !important;
+    font-size: 1.25rem;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:hover {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:disabled {
+    display: none !important;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button::after {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline: -1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* Back: a small circle beside the heading, out of the faces' way. */
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:first-child {
+    position: absolute;
+    top: -2.875rem;
+    inset-inline-end: 0;
+    width: 2rem !important;
+    height: 2rem !important;
+    margin: 0;
+    font-size: 1rem;
+  }
+  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child::after {
+    content: 'More';
   }
 }
