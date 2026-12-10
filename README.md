@@ -26,17 +26,17 @@ jsDelivr can take up to about 12 hours to serve a new version at `@main`. To get
 | Interface → On wide screens | Top tabs |
 | Interface → Top bar | Floating pills |
 | Interface → Tab names | Shown (the tabs are words, like Apple TV; hidden keeps the icons) |
-| Browsing → Hero | Rotates through featured titles |
+| Browsing → Hero | Either: rotates through featured titles, or follows the selected card |
 
 ## What it changes
 
 - **Tabs:** words, not icons, in a frosted capsule, with the page you're on in a white pill.
-- **Home:** the hero runs edge to edge and fills most of the screen. The logo, details and buttons sit bottom-left, and the first row comes up to meet the hero.
+- **Home:** the hero runs edge to edge and fills most of the screen. The logo, details and buttons sit bottom-left, and the first row comes up to meet the hero. On a computer the slide dots are gone; phones keep them. With the hero set to follow the selected card, the app's own layout is kept so the first row always fits.
 - **Buttons:** Play is a white pill, and the other buttons are glass. Anything you point at or select turns white and grows a little.
 - **Cards:** rounded with no outline. A card grows about 6%, lifts with a shadow and catches a light sheen when you point at it or select it with a remote, as Apple's guidelines describe. Progress is a thin white line inside the picture.
 - **Title page:** the artwork fills the first screen and the title sits at the bottom left. There's no poster, and genres are plain words between dots. Only the first four genres show. Seasons are text tabs, with the chosen one in white.
-- **Top bar:** no server logo; a slim capsule of page names, with settings and your profile as two glass circles.
-- **Player:** on desktop, one floating glass bar holds play and skip, the times, a white scrubber that swells under the pointer, and the other buttons. On phones it's a glass panel in two rows, with glass circles in the middle. The title is bold at the top-left.
+- **Top bar:** no server logo; one capsule in the middle with your profile first (next to Home, like Apple TV), then your pages, then a Settings gear at the end. Calendar and Activity fold behind a "+" until you point at the bar.
+- **Player:** on desktop, one floating glass bar holds play and skip, the times, a white scrubber that swells under the pointer, and the other buttons. On phones it's like the iPhone player: no panel, just a soft fade, bare white controls in the middle, the extra buttons in a quiet row, and a hairline scrubber with the times under it. The title is bold at the top-left.
 - **Search:** a big rounded field centred at the top. People show as round headshots.
 - **Calendar:** on desktop the month fills the screen. Days have rounded corners, lift when you point at them, and today has a white outline.
 - **Also included:** "Favourites" is renamed Library, with folder icons; Discover, Watch together, Downloads and Playlists are hidden; some menu and player buttons are trimmed.
@@ -56,7 +56,7 @@ The `:root` block at the top of `velvet.css` sets:
 
 - **Desktop:** everything.
 - **Phone:** the colours, buttons, cards and title page. Hover effects need a mouse.
-- **Android TV:** the same shapes and colours, but with no glass blur and no animated shadows. A selected card grows and gets a white edge, so it reads across a room.
+- **Android TV:** its own layout, not the desktop one: the app's TV sizes and hero, in Velvet's colours, with no glass blur. A selected card grows and gets a white edge, so it reads across a room. Moving down into the rows fades the hero's words away instead of cutting them off. Cast faces and names are bigger. Works with the side rail and with top tabs.
 
 ## Fonts
 
