@@ -494,6 +494,31 @@ html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='avatar'] {
   background: #fff !important;
 }
 
+/* "Follow the selected card": the hero takes more of the screen and one row
+   sits under it, its cards sized to fill the space that's left exactly, so
+   nothing is cut and the next row waits below until you scroll. */
+[data-page='home'] :has(> [data-ui='hero'][data-follow]) {
+  --hero-h: calc(60dvh + var(--top-bar, 0px) * 0.3) !important;
+}
+[data-ui='hero-rows'] {
+  --vt-follow-card: calc(var(--row-card-h) - 1.25rem);
+}
+html[data-tv] [data-ui='hero-rows'] {
+  --vt-follow-card: calc(var(--row-card-h) - 2.75rem);
+}
+html [data-page='home'] [data-ui='hero-rows'] [data-ui='media-row'][data-shape='wide'] [data-ui='media-row-item'] {
+  flex-basis: calc(var(--vt-follow-card) * 16 / 9 + 1rem) !important;
+  max-width: none !important;
+}
+html [data-page='home'] [data-ui='hero-rows'] [data-ui='media-row'][data-shape='poster'] [data-ui='media-row-item'] {
+  flex-basis: calc((var(--vt-follow-card) - var(--poster-text, 3rem)) * 2 / 3 + 1rem) !important;
+  max-width: none !important;
+}
+html [data-page='home'] [data-ui='hero-rows'] [data-ui='media-row'][data-shape='square'] [data-ui='media-row-item'] {
+  flex-basis: calc(var(--vt-follow-card) - var(--poster-text, 3rem) + 1rem) !important;
+  max-width: none !important;
+}
+
 /* ---------------------------------------------------------------------------
  * 6. Rows and cards
  * ------------------------------------------------------------------------- */
@@ -901,6 +926,27 @@ html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='avatar'] {
   font-size: 0.9375rem !important;
 }
 
+/* Computers: every button on one line, however long Play's label gets. The row
+   may run wider than the summary above it; the picture is behind it anyway. */
+@media (min-width: 1024px) {
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] {
+    flex-wrap: nowrap !important;
+    width: max-content;
+    max-width: calc(100vw - 5rem);
+    gap: 0.625rem !important;
+  }
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] > * {
+    flex: none !important;
+  }
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-action'][data-name='play'] {
+    min-width: 10rem !important;
+    white-space: nowrap;
+  }
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] > div:last-child:not(:has([data-ui='item-action'])) {
+    margin-inline-start: 0.5rem;
+  }
+}
+
 /* ---------------------------------------------------------------------------
  * 8. Larger rows and the card preview (desktop)
  * ------------------------------------------------------------------------- */
@@ -1095,25 +1141,48 @@ html[data-tv] [data-ui='wide-card']:has([data-ui='open-card']) [data-ui='wide-ca
 @media (max-width: 1023px) {
   html:not([data-tv]) [data-ui='item-backdrop-shade'][data-name='bottom'],
   html:not([data-tv]) [data-page='home'] [data-ui='hero-shade'][data-name='bottom'] {
-    height: 78% !important;
+    height: 88% !important;
     -webkit-mask-image: linear-gradient(
       to top,
       #000 0%,
-      rgb(0 0 0 / 0.96) 22%,
-      rgb(0 0 0 / 0.86) 42%,
-      rgb(0 0 0 / 0.62) 62%,
-      rgb(0 0 0 / 0.3) 80%,
+      #000 24%,
+      rgb(0 0 0 / 0.9) 42%,
+      rgb(0 0 0 / 0.7) 60%,
+      rgb(0 0 0 / 0.38) 78%,
       transparent 100%
     ) !important;
     mask-image: linear-gradient(
       to top,
       #000 0%,
-      rgb(0 0 0 / 0.96) 22%,
-      rgb(0 0 0 / 0.86) 42%,
-      rgb(0 0 0 / 0.62) 62%,
-      rgb(0 0 0 / 0.3) 80%,
+      #000 24%,
+      rgb(0 0 0 / 0.9) 42%,
+      rgb(0 0 0 / 0.7) 60%,
+      rgb(0 0 0 / 0.38) 78%,
       transparent 100%
     ) !important;
+  }
+  /* Bright pictures: the artwork dims a touch, the fade reaches higher, and the
+     words get a heavier shadow. */
+  html:not([data-tv]) :is([data-ui='item-backdrop-image'], [data-ui='hero-backdrop']) {
+    filter: brightness(0.78) !important;
+  }
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop']::after,
+  html:not([data-tv]) [data-page='home'] [data-ui='hero-art']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 120% 70% at 50% 78%, rgb(0 0 0 / 0.5), transparent 70%);
+  }
+  html:not([data-tv]) :is([data-ui='hero-content'], [data-ui='item-heading']) :is(p, span, [data-ui='overview'], [data-ui='hero-meta'], [data-ui='item-meta'], [data-ui='item-tagline']) {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.8), 0 0 12px rgb(0 0 0 / 0.65), 0 2px 24px rgb(0 0 0 / 0.6) !important;
+  }
+  html:not([data-tv]) :is([data-ui='hero-logo'], [data-ui='item-logo']) {
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7)) drop-shadow(0 0 14px rgb(0 0 0 / 0.55)) drop-shadow(0 4px 30px rgb(0 0 0 / 0.6)) !important;
+  }
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='overview'],
+  html:not([data-tv]) [data-page='home'] [data-ui='hero-overview'] {
+    color: rgb(255 255 255 / 0.92) !important;
   }
   /* Three lines of summary; More opens the rest. */
   html:not([data-tv]) [data-ui='item-page'] [data-ui='overview'] {
@@ -2088,6 +2157,56 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-a
 }
 html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'][data-name='account']:is(:hover, :focus-visible) [data-ui='avatar'] {
   box-shadow: 0 0 0 2px #fff;
+}
+
+/* The profile menu grows out of your picture, now that it sits first in the
+   capsule. (The app measures the old end group, which the capsule took apart.) */
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'][data-name='account'] {
+  anchor-name: --vt-you;
+}
+html:not([data-tv]) [data-ui='top-menu'] > :not([aria-hidden]) {
+  position: fixed !important;
+  position-anchor: --vt-you;
+  top: calc(anchor(top) - 4px) !important;
+  left: calc(anchor(left) - 4px) !important;
+  right: auto !important;
+  inset-inline-end: auto !important;
+}
+html:not([data-tv]) [data-ui='top-menu'] > :not([aria-hidden]) > div {
+  inset-inline: 0 auto !important;
+}
+@supports not (anchor-name: --a) {
+  html:not([data-tv]) [data-ui='top-menu'] > :not([aria-hidden]) {
+    top: 4.75rem !important;
+    left: 50% !important;
+    translate: -50% 0;
+  }
+}
+/* Inside, it reads in the same order as the capsule: your picture, your name,
+   then Settings. The window buttons already sit in the corner. */
+html:not([data-tv]) [data-ui='top-menu'] div:has(> [data-ui='top-menu-profile']) > [data-ui='top-menu-profile'] {
+  order: -1;
+}
+html:not([data-tv]) [data-ui='top-menu'] div:has(> [data-ui='top-menu-profile']) > span:first-child {
+  padding-inline-start: 0.25rem !important;
+}
+html:not([data-tv]) [data-ui='top-menu'] div:has(> [data-ui='top-menu-profile']) > :is(span:empty, div:has([data-name='minimise'])) {
+  display: none !important;
+}
+/* While it's open the capsule steps back, so the menu reads as the capsule opening. */
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] > div:last-child::before,
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'],
+html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'] {
+  transition: opacity 250ms ease;
+}
+html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] > div:last-child::before,
+html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'],
+html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'] {
+  opacity: 0;
+}
+/* The dim behind it falls from the left of the capsule, not the corner. */
+html:not([data-tv]) [data-ui='top-menu'] > [aria-hidden] {
+  background: radial-gradient(ellipse at 40% 0, rgb(0 0 0 / 0.45), transparent 55%) !important;
 }
 
 /* Window buttons: their own quiet group in the corner, out of the capsule. */

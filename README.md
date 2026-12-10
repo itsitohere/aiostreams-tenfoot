@@ -31,7 +31,7 @@ jsDelivr can take up to about 12 hours to serve a new version at `@main`. To get
 ## What it changes
 
 - **Tabs:** words, not icons, in a frosted capsule, with the page you're on in a white pill.
-- **Home:** the hero runs edge to edge and fills most of the screen. The logo, details and buttons sit bottom-left, and the first row comes up to meet the hero. On a computer the slide dots are gone; phones keep them. With the hero set to follow the selected card, the app's own layout is kept so the first row always fits.
+- **Home:** the hero runs edge to edge and fills most of the screen. The logo, details and buttons sit bottom-left, and the first row comes up to meet the hero. On a computer the slide dots are gone; phones keep them. With the hero set to follow the selected card, the hero takes most of the screen and one row sits under it, its cards sized to fit exactly; the rest wait below.
 - **Buttons:** Play is a white pill, and the other buttons are glass. Anything you point at or select turns white and grows a little.
 - **Cards:** rounded with no outline. A card grows about 6%, lifts with a shadow and catches a light sheen when you point at it or select it with a remote, as Apple's guidelines describe. Progress is a thin white line inside the picture.
 - **Title page:** the artwork fills the first screen and the title sits at the bottom left. There's no poster, and genres are plain words between dots. Only the first four genres show. Seasons are text tabs, with the chosen one in white.
