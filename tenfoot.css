@@ -30,7 +30,7 @@
  *  18. Landscape cards
  *  19. Big screens
  *  20. Summary, More panel, cast paging
- *  21. No downloads, quieter cast row
+ *  21. No downloads, cast fade
  */
 
 /* ---------------------------------------------------------------------------
@@ -1779,7 +1779,7 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   display: none !important;
 }
 
-/* Cast on wide screens: five at a time, then a "More" circle that pages on. */
+/* Cast on wide screens: five at a time, with the same arrows as every other row. */
 @media (min-width: 1280px) {
   [data-ui='item-page'] [data-ui='item-body'] > [data-row='cast'] {
     position: relative;
@@ -1787,54 +1787,6 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   }
   [data-ui='item-page'] [data-row='cast'] .UI-Carousel__content {
     width: calc(5 * 7rem + 1rem);
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] {
-    display: flex !important;
-    position: absolute;
-    inset-inline-end: 0;
-    top: 2.75rem;
-    gap: 0.75rem;
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button {
-    position: relative;
-    width: 4.5rem !important;
-    height: 4.5rem !important;
-    border-radius: 999px !important;
-    margin-top: 0.75rem;
-    background: rgb(255 255 255 / 0.1) !important;
-    color: #fff !important;
-    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.16) !important;
-    font-size: 1.25rem;
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:hover {
-    background: #fff !important;
-    color: #000 !important;
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:disabled {
-    display: none !important;
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button::after {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    inset-inline: -1rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #fff;
-    text-align: center;
-    white-space: nowrap;
-  }
-  /* Back: a small circle beside the heading, out of the faces' way. */
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:first-child {
-    position: absolute;
-    top: -2.875rem;
-    inset-inline-end: 0;
-    width: 2rem !important;
-    height: 2rem !important;
-    margin: 0;
-    font-size: 1rem;
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child::after {
-    content: 'More';
   }
 }
 
@@ -1855,15 +1807,5 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   [data-ui='item-page'] [data-row='cast'] .UI-Carousel__content {
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
-  }
-  /* More: a smaller circle, level with the faces. */
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child {
-    width: 3rem !important;
-    height: 3rem !important;
-    margin-top: 1.625rem;
-    font-size: 1rem;
-  }
-  [data-ui='item-page'] [data-row='cast'] [data-ui='media-row-nav'] button:last-child::after {
-    top: calc(100% + 0.6875rem);
   }
 }
