@@ -2299,3 +2299,72 @@ body:has([aria-label^='Remove favo'][data-state$='open']) .UI-Tooltip__root {
   --aio-tooltip-label: 'Remove from Library';
   font-size: 0 !important;
 }
+
+/* ---------------------------------------------------------------------------
+ * 25. Back and forward: a glass chevron that's only there when it can go back
+ *     Made of the capsule's own glass, it sits level with it at the left. With
+ *     nowhere to go back to it isn't shown at all; with only somewhere to go
+ *     forward it stays as a faint hint, and pointing at it brings forward out.
+ * ------------------------------------------------------------------------- */
+html:not([data-tv]) [data-ui='top-history'] button,
+html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui]) {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: rgb(255 255 255 / 0.8) !important;
+  background: rgb(40 40 44 / 0.55) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 30px rgb(0 0 0 / 0.35) !important;
+  transition: color var(--vt-time) var(--vt-ease), background var(--vt-time) var(--vt-ease), transform var(--vt-time) var(--vt-ease), opacity 250ms ease !important;
+}
+@supports (backdrop-filter: blur(1px)) {
+  html:not([data-tv]) [data-ui='top-history'] button,
+  html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui]) {
+    -webkit-backdrop-filter: blur(var(--vt-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.6);
+  }
+}
+html:not([data-tv]) [data-ui='top-history'] button:hover,
+html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui]):hover {
+  color: #fff !important;
+  background: rgb(255 255 255 / 0.16) !important;
+}
+html:not([data-tv]) [data-ui='top-history'] button:active,
+html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui]):active {
+  transform: scale(0.92);
+}
+/* A plain chevron instead of the arrow in a circle (it's in a circle already). */
+html:not([data-tv]) [data-ui='top-history'] button > svg,
+html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui]) > svg {
+  display: none !important;
+}
+html:not([data-tv]) [data-ui='top-history'] button::before,
+html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui])::before {
+  content: '';
+  width: 1.125rem;
+  height: 1.125rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html:not([data-tv])[data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui])::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+html:not([data-tv])[dir='rtl'] [data-ui='top-history'] button::before,
+html:not([data-tv])[dir='rtl'][data-nav='top'] button[data-name='forward'][aria-label]:not([data-ui])::before {
+  transform: scaleX(-1);
+}
+/* Nowhere to go: gone. Only forward: a faint hint you can still point at. */
+html:not([data-tv]) [data-ui='top-history']:has(> button:disabled) {
+  display: none !important;
+}
+html:not([data-tv]) [data-ui='top-history'] > span > button:disabled {
+  opacity: 0.35 !important;
+}
+html:not([data-tv]) [data-ui='top-history'] {
+  animation: vt-history-in 300ms var(--vt-ease) both;
+}
+@keyframes vt-history-in {
+  from { opacity: 0; transform: translateX(-6px); }
+}
