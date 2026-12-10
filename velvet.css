@@ -1,6 +1,6 @@
 /*
- * Tenfoot — an Apple TV-inspired theme for the AIOStreams web app
- * https://github.com/itsitohere/aiostreams-tenfoot
+ * Velvet — an Apple TV-inspired theme for the AIOStreams web app
+ * https://github.com/itsitohere/aiostreams-velvet
  *
  * Black pages, white as the only accent, text tabs in a glass capsule,
  * edge-to-edge artwork, and cards that lift toward you when you point at
@@ -40,20 +40,20 @@
  * ------------------------------------------------------------------------- */
 :root {
   /* Page colour. Set the same under Settings → Theme → Background. */
-  --tf-page: #000;
+  --vt-page: #000;
   /* How much a card grows when you point at it (Apple uses about 1.05–1.1). */
-  --tf-lift: 1.06;
+  --vt-lift: 1.06;
   /* Corner radius of cards and artwork. */
-  --tf-radius: 14px;
+  --vt-radius: 14px;
   /* Glass: fill and blur of the tab bar and round buttons. */
-  --tf-glass: rgb(255 255 255 / 0.12);
-  --tf-glass-strong: rgb(255 255 255 / 0.2);
-  --tf-blur: 24px;
+  --vt-glass: rgb(255 255 255 / 0.12);
+  --vt-glass-strong: rgb(255 255 255 / 0.2);
+  --vt-blur: 24px;
   /* Motion. */
-  --tf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --tf-time: 260ms;
+  --vt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vt-time: 260ms;
   /* Fonts: Apple's own on a Mac, iPhone or iPad; Inter (which the app ships) elsewhere. */
-  --tf-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+  --vt-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
     Inter, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -82,7 +82,7 @@ body {
 
 /* The page is black unless you pick another Background in the app. */
 :root {
-  --background: var(--tf-page);
+  --background: var(--vt-page);
 }
 
 body,
@@ -90,7 +90,7 @@ button,
 input,
 textarea,
 select {
-  font-family: var(--tf-font);
+  font-family: var(--vt-font);
 }
 body {
   -webkit-font-smoothing: antialiased;
@@ -299,7 +299,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 }
 @supports (backdrop-filter: blur(1px)) {
   html:not([data-tv]) [data-ui='top-tabs'] :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end']) {
-    backdrop-filter: blur(var(--tf-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.6);
   }
 }
 [data-ui='top-tabs-pages'] {
@@ -317,7 +317,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   font-weight: 600 !important;
   color: rgb(255 255 255 / 0.62) !important;
   background: transparent !important;
-  transition: background-color var(--tf-time) var(--tf-ease), color var(--tf-time) var(--tf-ease), transform var(--tf-time) var(--tf-ease) !important;
+  transition: background-color var(--vt-time) var(--vt-ease), color var(--vt-time) var(--vt-ease), transform var(--vt-time) var(--vt-ease) !important;
 }
 [data-ui='top-tabs-pages'] [data-ui='nav-item']:hover {
   color: #fff !important;
@@ -464,7 +464,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   font-size: 1.0625rem !important;
   font-weight: 600 !important;
   border: 0 !important;
-  transition: transform var(--tf-time) var(--tf-ease), background-color var(--tf-time) var(--tf-ease), color var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease) !important;
+  transition: transform var(--vt-time) var(--vt-ease), background-color var(--vt-time) var(--vt-ease), color var(--vt-time) var(--vt-ease), box-shadow var(--vt-time) var(--vt-ease) !important;
 }
 [data-ui='hero-action'][data-name='play'] {
   background: #fff !important;
@@ -472,12 +472,12 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   padding-inline: 1.75rem 2rem !important;
 }
 [data-ui='hero-action']:not([data-name='play']) {
-  background: var(--tf-glass) !important;
+  background: var(--vt-glass) !important;
   color: #fff !important;
 }
 @supports (backdrop-filter: blur(1px)) {
   html:not([data-tv]) [data-ui='hero-action']:not([data-name='play']) {
-    backdrop-filter: blur(var(--tf-blur)) saturate(1.5);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.5);
   }
 }
 
@@ -517,12 +517,12 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 
 /* Every picture: rounded, no outline, a soft shadow. */
 :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
-  border-radius: var(--tf-radius) !important;
+  border-radius: var(--vt-radius) !important;
   --tw-ring-color: transparent !important;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.35) !important;
   background: #1c1c1e !important;
   transform: translateZ(0);
-  transition: transform var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease) !important;
+  transition: transform var(--vt-time) var(--vt-ease), box-shadow var(--vt-time) var(--vt-ease) !important;
 }
 /* The picture doesn't zoom inside its frame; the whole card lifts instead. */
 :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) [data-ui='artwork'] {
@@ -536,7 +536,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 }
 [data-ui='episode-play'] > * {
   opacity: 0;
-  transition: opacity var(--tf-time) var(--tf-ease);
+  transition: opacity var(--vt-time) var(--vt-ease);
 }
 
 /* A light sheen across the top of the picture, shown while lifted. */
@@ -555,13 +555,13 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   );
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
   opacity: 0;
-  transition: opacity var(--tf-time) var(--tf-ease);
+  transition: opacity var(--vt-time) var(--vt-ease);
 }
 
 /* Lift: pointer on desktop. */
 @media (hover: hover) {
   html:not([data-tv]) :is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='episode-card']):hover :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
-    transform: scale(var(--tf-lift)) translateY(-2px);
+    transform: scale(var(--vt-lift)) translateY(-2px);
     box-shadow: 0 22px 42px rgb(0 0 0 / 0.6), 0 6px 14px rgb(0 0 0 / 0.35) !important;
   }
   html:not([data-tv]) :is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='episode-card']):hover :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image'])::after {
@@ -583,7 +583,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 /* Lift: keyboard and remote, everywhere. Apple's focus is the lift itself, so no ring. */
 :is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='episode-card']):focus-within :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']),
 [data-focus='own']:focus-visible :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
-  transform: scale(var(--tf-lift)) translateY(-2px);
+  transform: scale(var(--vt-lift)) translateY(-2px);
   box-shadow: 0 22px 42px rgb(0 0 0 / 0.6), 0 6px 14px rgb(0 0 0 / 0.35) !important;
   outline-color: transparent !important;
 }
@@ -605,7 +605,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 :is([data-ui='wide-card-title'], [data-ui='poster-card-title']) {
   color: rgb(255 255 255 / 0.88) !important;
   font-weight: 600 !important;
-  transition: color var(--tf-time) var(--tf-ease);
+  transition: color var(--vt-time) var(--vt-ease);
 }
 [data-ui='wide-card-title'] {
   font-size: 0.9375rem !important;
@@ -661,7 +661,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 
 /* Row arrows: small glass circles. */
 [data-ui='media-row-nav'] button {
-  background: var(--tf-glass) !important;
+  background: var(--vt-glass) !important;
   color: #fff !important;
   border: 0 !important;
 }
@@ -820,7 +820,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   border: 0 !important;
   font-size: 1.0625rem !important;
   font-weight: 600 !important;
-  transition: transform var(--tf-time) var(--tf-ease), background-color var(--tf-time) var(--tf-ease), color var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease) !important;
+  transition: transform var(--vt-time) var(--vt-ease), background-color var(--vt-time) var(--vt-ease), color var(--vt-time) var(--vt-ease), box-shadow var(--vt-time) var(--vt-ease) !important;
 }
 [data-ui='item-action'] svg {
   font-size: 1.25rem;
@@ -832,7 +832,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   color: #000 !important;
 }
 [data-ui='item-action']:not([data-name='play']) {
-  background: var(--tf-glass) !important;
+  background: var(--vt-glass) !important;
   color: #fff !important;
 }
 [data-ui='item-action'][data-name='favourite'][data-active] svg {
@@ -840,7 +840,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
 }
 @supports (backdrop-filter: blur(1px)) {
   html:not([data-tv]) [data-ui='item-action']:not([data-name='play']) {
-    backdrop-filter: blur(var(--tf-blur)) saturate(1.5);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.5);
   }
 }
 
@@ -853,7 +853,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
   font-weight: 600 !important;
   background: rgb(255 255 255 / 0.08) !important;
   color: rgb(255 255 255 / 0.72) !important;
-  transition: transform var(--tf-time) var(--tf-ease), background-color var(--tf-time) var(--tf-ease), color var(--tf-time) var(--tf-ease) !important;
+  transition: transform var(--vt-time) var(--vt-ease), background-color var(--vt-time) var(--vt-ease), color var(--vt-time) var(--vt-ease) !important;
 }
 [data-ui='season-pill'][data-selected='true'] {
   background: #fff !important;
@@ -991,7 +991,7 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:las
  * ------------------------------------------------------------------------- */
 html[data-tv] :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
   box-shadow: none !important;
-  transition: transform 180ms var(--tf-ease) !important;
+  transition: transform 180ms var(--vt-ease) !important;
 }
 html[data-tv] :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image'])::after,
 html[data-tv] [data-ui='wide-card'][data-in-progress='true'] [data-ui='wide-card-image']::before {
@@ -1023,7 +1023,7 @@ html[data-tv] :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end'], [data-ui
     height: auto !important;
     min-height: 10rem;
     padding: 0.75rem;
-    border-radius: var(--tf-radius) !important;
+    border-radius: var(--vt-radius) !important;
   }
   html:not([data-tv]) [data-page='calendar'] [data-ui='calendar-day'] > span {
     font-size: 1rem;
@@ -1157,7 +1157,7 @@ html[data-tv] :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end'], [data-ui
 }
 @supports (backdrop-filter: blur(1px)) {
   html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='nav-item'] {
-    backdrop-filter: blur(var(--tf-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.6);
   }
 }
 [data-ui='top-tabs-end'] [data-ui='nav-item'] > span:first-child {
@@ -1267,7 +1267,7 @@ html:not([data-tv]) [data-ui='player-bottom-bar'] {
   height: 6px !important;
   border-radius: 999px !important;
   background: rgb(255 255 255 / 0.22) !important;
-  transition: height 160ms var(--tf-ease) !important;
+  transition: height 160ms var(--vt-ease) !important;
 }
 [data-ui='seek-bar']:is(:hover, :focus-visible) [data-ui='seek-bar-track'] {
   height: 10px !important;
@@ -1293,7 +1293,7 @@ html:not([data-tv]) [data-ui='player-bottom-bar'] {
 /* Buttons: plain white icons on a soft circle when pointed at. */
 [data-ui='player-button'] {
   color: #fff !important;
-  transition: background-color 160ms, transform 160ms var(--tf-ease) !important;
+  transition: background-color 160ms, transform 160ms var(--vt-ease) !important;
 }
 [data-ui='player-button']:hover {
   background: rgb(255 255 255 / 0.16) !important;
@@ -1358,7 +1358,7 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
   font-size: 1.125rem !important;
   padding-inline-start: 3.25rem !important;
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12) !important;
-  transition: background-color var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease) !important;
+  transition: background-color var(--vt-time) var(--vt-ease), box-shadow var(--vt-time) var(--vt-ease) !important;
 }
 [data-page='search'] [data-ui='search-input']:focus {
   background: rgb(255 255 255 / 0.16) !important;
@@ -1407,9 +1407,9 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
   padding: 0 !important;
 }
 [data-ui='calendar-day'] {
-  border-radius: var(--tf-radius) !important;
+  border-radius: var(--vt-radius) !important;
   background: rgb(255 255 255 / 0.04) !important;
-  transition: transform var(--tf-time) var(--tf-ease), box-shadow var(--tf-time) var(--tf-ease), background-color var(--tf-time) !important;
+  transition: transform var(--vt-time) var(--vt-ease), box-shadow var(--vt-time) var(--vt-ease), background-color var(--vt-time) !important;
 }
 @media (hover: hover) {
   html:not([data-tv]) [data-ui='calendar-day'][role='button']:hover {
@@ -1495,7 +1495,7 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
   height: 4rem !important;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12) !important;
   --tw-ring-color: transparent !important;
-  transition: transform var(--tf-time) var(--tf-ease) !important;
+  transition: transform var(--vt-time) var(--vt-ease) !important;
 }
 @media (hover: hover) {
   html:not([data-tv]) [data-ui='item-page'] [data-row='cast'] [data-ui='person-card']:hover [data-ui='person-card-image'] {
@@ -1585,7 +1585,7 @@ html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar-progress'] {
 [data-ui='wide-card'] > [data-focus='own'] {
   position: relative;
   display: block;
-  transition: transform var(--tf-time) var(--tf-ease) !important;
+  transition: transform var(--vt-time) var(--vt-ease) !important;
 }
 [data-ui='wide-card'] [data-ui='wide-card-text'] {
   position: absolute !important;
@@ -1642,7 +1642,7 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
     transform: none;
   }
   html:not([data-tv]) [data-ui='wide-card']:hover > [data-focus='own'] {
-    transform: scale(var(--tf-lift)) translateY(-2px);
+    transform: scale(var(--vt-lift)) translateY(-2px);
   }
 }
 [data-ui='wide-card']:focus-within [data-ui='wide-card-image'],
@@ -1650,7 +1650,7 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   transform: none !important;
 }
 [data-ui='wide-card']:focus-within > [data-focus='own'] {
-  transform: scale(var(--tf-lift)) translateY(-2px);
+  transform: scale(var(--vt-lift)) translateY(-2px);
 }
 
 /* ---------------------------------------------------------------------------
@@ -1951,7 +1951,7 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window
     margin-inline: -1px;
     opacity: 0;
     overflow: hidden;
-    transition: max-width 320ms var(--tf-ease), padding 320ms var(--tf-ease), opacity 220ms ease !important;
+    transition: max-width 320ms var(--vt-ease), padding 320ms var(--vt-ease), opacity 220ms ease !important;
   }
   html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages']:is(:hover, :focus-within) [data-ui='nav-item']:is([data-name='calendar'], [data-name='activity']) {
     max-width: 10rem;
@@ -1970,7 +1970,7 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window
     line-height: 1;
     color: rgb(255 255 255 / 0.6);
     overflow: hidden;
-    transition: width 320ms var(--tf-ease), opacity 220ms ease;
+    transition: width 320ms var(--vt-ease), opacity 220ms ease;
   }
   html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages']:is(:hover, :focus-within)::after {
     width: 0;

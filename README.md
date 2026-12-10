@@ -1,4 +1,4 @@
-# Tenfoot
+# Velvet
 
 An Apple TV-inspired theme for the AIOStreams web app. It uses black pages, with white as the only accent colour. The tabs are words in a glass capsule, the artwork runs edge to edge, and cards lift toward you when you point at them.
 
@@ -10,7 +10,7 @@ It covers the home page, title pages, the player, search and the calendar. The r
 2. Paste this address, apply it and press **Keep**:
 
 ```
-https://cdn.jsdelivr.net/gh/itsitohere/aiostreams-tenfoot@main/tenfoot.css
+https://cdn.jsdelivr.net/gh/itsitohere/aiostreams-velvet@main/velvet.css
 ```
 
 jsDelivr can take up to about 12 hours to serve a new version at `@main`. To get a change straight away, put the commit's hash in place of `main`.
@@ -43,10 +43,10 @@ jsDelivr can take up to about 12 hours to serve a new version at `@main`. To get
 
 ## Tunables
 
-The `:root` block at the top of `tenfoot.css` sets:
+The `:root` block at the top of `velvet.css` sets:
 
 - the page colour
-- how much cards grow (`--tf-lift`)
+- how much cards grow (`--vt-lift`)
 - the corner radius
 - the glass fill and blur
 - the animation speed
