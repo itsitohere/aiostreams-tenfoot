@@ -2,7 +2,7 @@
 
 A custom CSS theme for the [AIOStreams](https://github.com/Viren070/AIOStreams) app, loosely based on the Apple TV app: black pages, white as the only accent, big artwork and a small floating top bar. It works on desktop (browser and the Windows app), phones and Android TV.
 
-Made with Claude (Anthropic's AI), with me testing and picking what stays. Built for my own setup, so expect rough edges. Issues and suggestions are welcome.
+Made with Claude (Anthropic's AI), with me testing and picking what stays. So far it's only been tested properly on desktop (the Windows app); phones and Android TV are next, and fixes will land here as they come up. Issues and suggestions are welcome.
 
 ## Install
 
@@ -53,5 +53,6 @@ The `:root` block at the top of `velvet.css` has the main knobs: page colour, ca
 ## Credits
 
 - [Viren070](https://github.com/Viren070/AIOStreams) for AIOStreams.
+- [Slokker](https://community.aiostreams.org/u/slokker)'s [HTPC Style](https://community.aiostreams.org/i/ax7025fm99/htpc-style), which the centred top bar and the one-row-under-the-hero home take after.
 - Look inspired by the Apple TV app. Not affiliated with Apple.
 - Written with Claude.
