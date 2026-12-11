@@ -507,7 +507,12 @@ html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='avatar'] {
   --vt-follow-card: calc(var(--row-card-h) - 1.25rem);
 }
 html[data-tv] [data-ui='hero-rows'] {
-  --vt-follow-card: calc(var(--row-card-h) - 2.75rem);
+  --vt-follow-card: calc((var(--row-card-h) - 2.75rem) * 0.95);
+}
+/* The 5% that frees up goes between rows, so the next row's title stays
+   below the screen instead of peeking in. */
+html[data-tv] [data-ui='hero-rows'] [data-ui='home-rows'] > * + * {
+  margin-top: 4rem !important;
 }
 /* On a TV the row gets more of the screen, so posters read from the sofa;
    the picture still fills the whole screen behind. */
@@ -1177,6 +1182,27 @@ html[data-tv] [data-ui='item-page'] [data-ui='item-action']:not([data-name='play
 html[data-tv] [data-ui='episode-card'] [data-ui='episode-title']::before {
   box-shadow: none !important;
   outline: none !important;
+}
+
+/* TV home banner, a size down: smaller logo, details and summary, still
+   easy to read from the sofa. */
+html[data-tv] [data-page='home'] [data-ui='hero-logo'] {
+  max-height: 6rem !important;
+  max-width: min(22rem, 60%) !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-title'] {
+  font-size: 2.5rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-meta'] {
+  font-size: 0.8125rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-overview'] {
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  max-width: 32rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-content'] {
+  gap: 0.75rem !important;
 }
 
 /* No blurred shadows or filters on a TV: one thin shadow on words and nothing
