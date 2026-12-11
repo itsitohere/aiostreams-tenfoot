@@ -490,6 +490,23 @@ html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='avatar'] {
 html[data-tv] [data-ui='hero-rows'] {
   --vt-follow-card: calc(var(--row-card-h) - 2.75rem);
 }
+/* On a TV the row gets more of the screen, so posters read from the sofa;
+   the picture still fills the whole screen behind. */
+html[data-tv] [data-page='home'] :has(> [data-ui='hero'][data-follow]) {
+  --hero-h: calc(50dvh + var(--top-bar, 0px) * 0.3) !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero'][data-follow] [data-ui='hero-overview'] {
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2;
+}
+/* With top tabs, the follow rows' own scroller runs to the screen edge too,
+   so a selected first card keeps its whole white edge. */
+@media (min-width: 1024px) {
+  html:is([data-nav='top'], [data-nav='tv-top']) [data-page='home'] [data-ui='hero-rows'] {
+    margin-inline-start: -2.5rem !important;
+    padding-inline-start: 2.5rem !important;
+  }
+}
 html [data-page='home'] [data-ui='hero-rows'] [data-ui='media-row'][data-shape='wide'] [data-ui='media-row-item'] {
   flex-basis: calc(var(--vt-follow-card) * 16 / 9 + 1rem) !important;
   max-width: none !important;
@@ -787,9 +804,37 @@ html [data-page='home'] [data-ui='hero-rows'] [data-ui='media-row'][data-shape='
 }
 [data-ui='item-tagline'] {
   font-style: normal !important;
-  font-size: 1.0625rem !important;
-  font-weight: 600;
-  color: rgb(255 255 255 / 0.85) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.8) !important;
+}
+/* With a logo, the tagline sits centred under it, as on a poster. The heading
+   becomes a two-column grid: logo and tagline share the first column, which
+   is as wide as the logo; everything else spans the full width as before. */
+@media (min-width: 640px) {
+  [data-ui='item-page'] [data-ui='item-heading']:has(> [data-ui='item-logo']) {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    row-gap: 1rem;
+  }
+  [data-ui='item-page'] [data-ui='item-heading']:has(> [data-ui='item-logo']) > * {
+    grid-column: 1 / -1;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  html [data-ui='item-page'] [data-ui='item-heading'] > [data-ui='item-logo'] {
+    grid-column: 1;
+    max-width: min(32rem, 60vw) !important;
+  }
+  [data-ui='item-page'] [data-ui='item-heading'] > [data-ui='item-logo'] + [data-ui='item-tagline'] {
+    grid-column: 1;
+    justify-self: safe center;
+    width: max-content;
+    max-width: min(32rem, 60vw);
+    margin-top: -0.375rem !important;
+    text-align: center;
+  }
 }
 [data-ui='item-meta'] {
   font-size: 0.9375rem !important;
@@ -1249,7 +1294,7 @@ html[data-tv] [data-ui='wide-card']:has([data-ui='open-card']) [data-ui='wide-ca
     font-size: 0.9375rem !important;
   }
   html:not([data-tv]) [data-ui='item-tagline'] {
-    font-size: 0.9375rem !important;
+    font-size: 0.875rem !important;
   }
 }
 
