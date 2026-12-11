@@ -256,11 +256,11 @@ html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:fir
 html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:last-child:not(:first-child)::after {
   text-align: start !important;
 }
-[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label) :is(span, div, p, label):not(:has(*))) {
+[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*))) {
   position: relative !important;
   visibility: hidden !important;
 }
-[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label):not(:has(*)), :is([aria-label$=' favourite'], [aria-label$=' favorite']) + :is(span, div, p, label) :is(span, div, p, label):not(:has(*)))::after {
+[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)))::after {
   content: 'Library';
   position: absolute;
   inset: 0;
@@ -1237,6 +1237,34 @@ html[data-tv] :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end'], [data-ui
   background: #1c1c1e !important;
 }
 
+/* TV top tabs: settings and profile join the tab capsule, and the whole
+   thing sits in the middle, as on desktop. */
+html[data-tv] [data-ui='top-tabs'] > div:has(> [data-ui='top-tabs-pages'] + [data-ui='top-tabs-end']) {
+  grid-template-columns: 1fr auto auto 1fr !important;
+  column-gap: 0 !important;
+}
+html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-pages']:has(+ [data-ui='top-tabs-end']) {
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+  padding-inline-end: 0.5rem !important;
+}
+html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-pages'] + [data-ui='top-tabs-end'] {
+  justify-self: start !important;
+  position: relative;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  padding-inline-start: 0.5rem !important;
+}
+html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-pages'] + [data-ui='top-tabs-end']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 28%;
+  bottom: 28%;
+  width: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+
 /* The app's own TV sizes stay (they're made to read from the sofa); the
    current and focused tab turn white like everything else. */
 html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item'][aria-current='page'] {
@@ -1924,13 +1952,13 @@ html[data-tv] [data-ui='player-clock'] {
   color: rgb(255 255 255 / 0.6) !important;
 }
 @media (min-width: 1024px) {
-  html:not([data-tv]) [data-page='search'] [data-ui='page-body'] > div:has([data-ui='search-input']) {
+  [data-page='search'] [data-ui='page-body'] > div:has([data-ui='search-input']) {
     max-width: 46rem !important;
     margin-inline: auto !important;
     margin-top: 0.5rem !important;
   }
   /* The field says what the page is. */
-  html:not([data-tv]) [data-page='search'] [data-ui='page-title'] {
+  [data-page='search'] [data-ui='page-title'] {
     position: absolute !important;
     width: 1px;
     height: 1px;
@@ -2003,7 +2031,7 @@ html[data-tv] [data-ui='player-clock'] {
 
 /* Suggestions and recent searches sit under the field, at its width. */
 @media (min-width: 1024px) {
-  html:not([data-tv]) [data-page='search'] :is([data-ui='search-suggestions'], [data-ui='search-history'], [data-ui='search-link']) {
+  [data-page='search'] :is([data-ui='search-suggestions'], [data-ui='search-history'], [data-ui='search-link']) {
     max-width: 46rem !important;
     margin-inline: auto !important;
   }
