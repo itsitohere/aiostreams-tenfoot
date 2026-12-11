@@ -1065,6 +1065,13 @@ html[data-tv] [data-ui='item-page'] [data-ui='overview'] > p {
   max-height: 3lh !important;
 }
 
+/* TV title pages: while the remote is on the title's buttons, the top bar
+   slides away, as it does in the rows on Home, leaving just the artwork.
+   Going up to it brings it back. */
+html[data-tv]:has([data-ui='item-header']:focus-within) [data-ui='top-tabs'] {
+  transform: translateY(-180%);
+}
+
 /* No blurred shadows or filters on a TV: one thin shadow on words and nothing
    on logos, buttons or faces. These are what cost frames while moving around. */
 html[data-tv] :is([data-ui='hero-logo'], [data-ui='item-logo']) {
