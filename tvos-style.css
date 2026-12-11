@@ -458,6 +458,12 @@ html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='avatar'] {
   color: rgb(255 255 255 / 0.82) !important;
   -webkit-line-clamp: 2 !important;
 }
+/* In follow mode the app reserves three lines (h-[3lh]) so the layout
+   doesn't jump between titles; with two lines clamped, the third would
+   still show under the "...". Reserve two instead. */
+[data-page='home'] [data-ui='hero'][data-follow] [data-ui='hero-overview'] {
+  height: 2lh !important;
+}
 [data-ui='hero-actions'] {
   gap: 0.75rem !important;
   padding-top: 0.25rem;
