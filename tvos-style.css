@@ -1172,6 +1172,13 @@ html[data-tv] [data-ui='item-page'] [data-ui='item-action']:not([data-name='play
   padding-inline: 0.75rem !important;
 }
 
+/* Episode cards: the app draws its own focus ring from the episode's title
+   button; the picture's white edge already marks it, so only that one shows. */
+html[data-tv] [data-ui='episode-card'] [data-ui='episode-title']::before {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 /* No blurred shadows or filters on a TV: one thin shadow on words and nothing
    on logos, buttons or faces. These are what cost frames while moving around. */
 html[data-tv] :is([data-ui='hero-logo'], [data-ui='item-logo']) {
