@@ -1045,6 +1045,26 @@ html[data-tv] :is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='epis
 html[data-tv] [data-focus='own']:focus-visible :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
   box-shadow: 0 0 0 3px #fff !important;
 }
+/* TV title pages: the header fills the first screen with everything sitting
+   at its bottom, so the buttons always land in the same place, the next
+   section starts below the screen, and long summaries can't push the buttons
+   off it. Logo and summary are capped so it all fits. */
+html[data-tv] [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-body'] {
+  padding-top: 0 !important;
+}
+html[data-tv] [data-ui='item-page']:not([data-type='BoxSet']) [data-ui='item-header'] {
+  min-height: calc(100vh - var(--top-bar, 0px));
+  min-height: calc(100svh - var(--top-bar, 0px));
+  padding-bottom: 3rem;
+  align-items: flex-end !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-logo'] {
+  max-height: 6.5rem !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='overview'] > p {
+  max-height: 3lh !important;
+}
+
 /* No blurred shadows or filters on a TV: one thin shadow on words and nothing
    on logos, buttons or faces. These are what cost frames while moving around. */
 html[data-tv] :is([data-ui='hero-logo'], [data-ui='item-logo']) {
