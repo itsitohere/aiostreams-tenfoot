@@ -215,26 +215,6 @@ body {
 [data-ui='item-menu'] [data-name='favourite']:has(svg path[d^='M20.205 4.791']) {
   --aio-watchlist-label: 'Remove from Library';
 }
-body:has([data-name='favourites'][data-state$='open'], [data-name='favourites'] [data-state$='open']) .UI-Tooltip__root {
-  --aio-tooltip-label: 'Library';
-  font-size: 0 !important;
-}
-body:has([data-ui='item-page'] [aria-label^='Add favo'][data-state$='open']) .UI-Tooltip__root {
-  --aio-tooltip-label: 'Add to Library';
-  font-size: 0 !important;
-}
-body:has([data-ui='item-page'] [aria-label^='Remove favo'][data-state$='open']) .UI-Tooltip__root {
-  --aio-tooltip-label: 'Remove from Library';
-  font-size: 0 !important;
-}
-body:has([data-name='favourites'][data-state$='open'], [data-name='favourites'] [data-state$='open']) .UI-Tooltip__root::after,
-body:has([data-ui='item-page'] :is([aria-label$=' favourite'], [aria-label$=' favorite'])[data-state$='open']) .UI-Tooltip__root::after {
-  content: var(--aio-tooltip-label);
-  font-size: 0.875rem !important;
-  line-height: 1.25rem;
-  color: inherit;
-  pointer-events: none;
-}
 /* Folder icons for Library. */
 @supports (d: path('M0 0')) {
   svg path[d^='M12 4.595a5.904'] {
@@ -546,6 +526,15 @@ html [data-page='home'] [data-ui='hero-rows'] [data-ui='media-row'][data-shape='
   margin-bottom: -2rem !important;
   padding-inline-start: 1rem !important;
   margin-inline-start: calc(-0.375rem - 1rem) !important;
+}
+/* With top tabs the page keeps a 2.5rem gutter on the left where the side bar
+   would be, and rows were cut off there as they scrolled. The rows now run to
+   the screen edge, with their first card where it was. */
+@media (min-width: 1024px) {
+  html:is([data-nav='top'], [data-nav='tv-top']) .UI-Carousel__content:not([data-row='cast'] *) {
+    padding-inline-start: calc(2.5rem - 0.375rem) !important;
+    margin-inline-start: -2.5rem !important;
+  }
 }
 
 /* Every picture: rounded, no outline, a soft shadow. */
@@ -1128,7 +1117,7 @@ html[data-tv][data-nav='tv-top'] [data-page='home'] [data-ui='backdrop-frame'] {
 html[data-tv] [data-page='home'] [data-ui='hero']:not([data-follow]) :is([data-ui='hero-content'], [data-ui='hero-dots']) {
   transition: opacity 320ms var(--vt-ease) !important;
 }
-html[data-tv] [data-page='home']:has([data-ui='home-rows'] :focus) [data-ui='hero']:not([data-follow]) :is([data-ui='hero-content'], [data-ui='hero-dots']) {
+html[data-tv] [data-page='home'] [data-ui='hero']:not([data-follow]):has(~ [data-ui='home-rows']:focus-within) :is([data-ui='hero-content'], [data-ui='hero-dots']) {
   opacity: 0 !important;
 }
 
@@ -2397,9 +2386,9 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-p
 html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'] {
   transition: opacity 250ms ease;
 }
-html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] > div:last-child::before,
-html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'],
-html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'] {
+html:not([data-tv]) body:has(> [data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] > div:last-child::before,
+html:not([data-tv]) body:has(> [data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-pages'],
+html:not([data-tv]) body:has(> [data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-tabs-actions'] [data-ui='nav-item'] {
   opacity: 0;
 }
 /* The dim behind it falls from the left of the capsule, not the corner. */
@@ -2452,7 +2441,7 @@ html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] [data-ui='top-window
 html:not([data-tv]) [data-ui='top-tabs'][data-style='pill'] :is([data-ui='top-window-buttons'], [data-ui='top-tabs-divider']) {
   transition: opacity 250ms ease;
 }
-html:not([data-tv]):has([data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] :is([data-ui='top-window-buttons'], [data-ui='top-tabs-divider']) {
+html:not([data-tv]) body:has(> [data-ui='top-menu'][data-state='open']) [data-ui='top-tabs'][data-style='pill'] :is([data-ui='top-window-buttons'], [data-ui='top-tabs-divider']) {
   opacity: 0;
 }
 
@@ -2516,15 +2505,6 @@ body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Mo
 }
 body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title::after {
   content: 'Random pick';
-}
-/* Tooltips and labels on the heart wherever else it appears. */
-body:has([aria-label^='Add favo'][data-state$='open']) .UI-Tooltip__root {
-  --aio-tooltip-label: 'Add to Library';
-  font-size: 0 !important;
-}
-body:has([aria-label^='Remove favo'][data-state$='open']) .UI-Tooltip__root {
-  --aio-tooltip-label: 'Remove from Library';
-  font-size: 0 !important;
 }
 
 /* ---------------------------------------------------------------------------
