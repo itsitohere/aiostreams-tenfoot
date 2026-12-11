@@ -147,6 +147,25 @@ body {
 [data-ui='unwatched-count'] {
   display: none !important;
 }
+/* Not used: Watch together and Add to playlist, as buttons on title pages and
+   in the phone's More sheet. */
+[data-ui$='-action']:is([data-name='party'], [data-name='add-to-playlist']) {
+  display: none !important;
+}
+
+/* Ratings on title pages: IMDb, MyAnimeList, Rotten Tomatoes and Letterboxd,
+   in that order, so there are three or four at most and anime always shows
+   its MAL score. The server's own star rating only shows when there's no IMDb. */
+[data-ui='item-page'] [data-ui='score']:not([data-source='imdb'], [data-source='mal'], [data-source='tomatoes'], [data-source='letterboxd'], [data-source='community']) {
+  display: none !important;
+}
+[data-ui='item-page'] span:has(> [data-ui='score'][data-source='imdb']) > [data-ui='score'][data-source='community'] {
+  display: none !important;
+}
+[data-ui='item-page'] [data-ui='score'][data-source='imdb'] { order: 1; }
+[data-ui='item-page'] [data-ui='score'][data-source='mal'] { order: 2; }
+[data-ui='item-page'] [data-ui='score'][data-source='tomatoes'] { order: 3; }
+[data-ui='item-page'] [data-ui='score'][data-source='letterboxd'] { order: 4; }
 [data-ui='item-menu']:is(
     :has([data-name='watched-up-to']),
     :has([data-name='remove-resume']),
@@ -1115,6 +1134,42 @@ html[data-tv] [data-ui='item-page'] [data-ui='overview'] > p {
    Going up to it brings it back. */
 html[data-tv]:has([data-ui='item-header']:focus-within) [data-ui='top-tabs'] {
   transform: translateY(-180%);
+}
+
+/* TV title pages, a size down: summary, details and buttons read from the
+   sofa without crowding the picture. */
+html[data-tv] [data-ui='item-page'] [data-ui='overview'] {
+  font-size: 0.9375rem !important;
+  line-height: 1.5 !important;
+  max-width: 36rem;
+}
+html[data-tv] [data-ui='item-page'] :is([data-ui='item-meta'], [data-ui='item-genres']) {
+  font-size: 0.8125rem !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-tagline'] {
+  font-size: 0.875rem !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-heading'] {
+  row-gap: 0.75rem !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-actions'] {
+  gap: 0.5rem !important;
+  padding-top: 0.25rem;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-action'] {
+  height: 2.625rem !important;
+  min-width: 2.625rem !important;
+  font-size: 0.9375rem !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-action'] svg {
+  font-size: 1.0625rem;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-action'][data-name='play'] {
+  min-width: 9.5rem !important;
+  padding-inline: 1.25rem 1.5rem !important;
+}
+html[data-tv] [data-ui='item-page'] [data-ui='item-action']:not([data-name='play']) {
+  padding-inline: 0.75rem !important;
 }
 
 /* No blurred shadows or filters on a TV: one thin shadow on words and nothing
