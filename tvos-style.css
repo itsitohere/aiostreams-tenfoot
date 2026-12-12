@@ -1874,6 +1874,14 @@ html[data-tv] [data-ui='player-bottom-bar'] > div:last-child > div {
 html[data-tv] [data-ui='player-bottom-bar'] [data-ui='seek-bar'] {
   order: 1;
 }
+/* Skip intro / credits: with the controls up it sits above the round buttons
+   (level with the title), not on top of them; lined up with their right edge. */
+html[data-tv] [data-ui='skip-segment'] {
+  inset-inline-end: 3rem !important;
+}
+html[data-tv] [data-ui='skip-segment'][class*='bottom-[calc(8rem'] {
+  bottom: 12rem !important;
+}
 html[data-tv] [data-ui='player-bottom-bar'] [data-ui='player-info'] {
   order: 2;
   padding-top: 0.5rem !important;
